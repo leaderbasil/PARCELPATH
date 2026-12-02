@@ -1,10 +1,13 @@
+import { LanguageIcon } from "@/components/common/Icons";
 import { useI18n } from "@/i18n";
 import { cn } from "@/utils/cn";
 
-/** Compact switcher: Arabic is the default, English flips the whole app to LTR. */
+/** Labeled language switcher: Arabic is the default, English flips the app to LTR. */
 export function LanguageToggle({ className }: { className?: string }) {
   const { locale, toggleLocale, ui } = useI18n();
-  const label = locale === "ar" ? ui.common.switchToEnglish : ui.common.switchToArabic;
+  const switchingToEnglish = locale === "ar";
+  const label = switchingToEnglish ? ui.common.switchToEnglish : ui.common.switchToArabic;
+  const text = switchingToEnglish ? ui.common.languageEnglish : ui.common.languageArabic;
 
   return (
     <button
@@ -13,11 +16,12 @@ export function LanguageToggle({ className }: { className?: string }) {
       aria-label={label}
       title={label}
       className={cn(
-        "flex h-9 min-w-9 items-center justify-center rounded-lg px-1.5 text-xs font-bold text-text-muted transition-colors hover:bg-background hover:text-text",
+        "inline-flex h-9 min-w-[92px] items-center justify-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 text-xs font-semibold text-text-muted transition-colors hover:border-primary hover:bg-background hover:text-text",
         className
       )}
     >
-      {locale === "ar" ? "EN" : "ع"}
+      <LanguageIcon className="h-4 w-4" />
+      <span dir="ltr">{text}</span>
     </button>
   );
 }

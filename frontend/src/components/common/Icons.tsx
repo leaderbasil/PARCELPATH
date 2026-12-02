@@ -28,6 +28,15 @@ export function CloseIcon(props: IconProps) {
   return <Svg {...props}><path d="M6 6l12 12M18 6L6 18" /></Svg>;
 }
 
+export function LanguageIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.4 4 5.5 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.5-4-9s1.5-6.6 4-9Z" />
+    </Svg>
+  );
+}
+
 export function BackIcon(props: IconProps) {
   return <Svg {...props}><path d="M5 12h14m-6-6 6 6-6 6" /></Svg>;
 }

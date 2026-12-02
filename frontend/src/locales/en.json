@@ -25,6 +25,8 @@
       "language": "Language",
       "switchToArabic": "Switch to Arabic",
       "switchToEnglish": "Switch to English",
+      "languageArabic": "Arabic",
+      "languageEnglish": "English",
       "loading": "Loading...",
       "retry": "Retry",
       "search": "Search",

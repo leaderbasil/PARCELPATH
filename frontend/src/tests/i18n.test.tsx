@@ -22,13 +22,13 @@ describe("language switching", () => {
     expect(document.documentElement.dir).toBe("rtl");
     expect(document.title).toBe(ar.ui.metaTitle);
     const toggle = screen.getByRole("button", { name: ar.ui.common.switchToEnglish });
-    expect(toggle).toHaveTextContent("EN");
+    expect(toggle).toHaveTextContent(ar.ui.common.languageEnglish);
 
     await user.click(toggle);
 
     expect(
       await screen.findByRole("button", { name: en.ui.common.switchToArabic })
-    ).toHaveTextContent("ع");
+    ).toHaveTextContent(en.ui.common.languageArabic);
     expect(document.documentElement.lang).toBe("en");
     expect(document.documentElement.dir).toBe("ltr");
     expect(document.title).toBe(en.ui.metaTitle);
